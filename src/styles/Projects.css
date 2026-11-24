@@ -109,7 +109,8 @@
 .featured-panel {
     --panel-pad-y: 18px;
 
-    min-height: 240px;
+    /* Altura fija: la tarjeta no cambia de tamaño al cambiar de pestaña */
+    height: var(--featured-panel-height);
     padding: var(--panel-pad-y) 10px var(--panel-pad-y) 22px;
     border-radius: var(--radius-md);
     color: var(--color-text-secondary);
@@ -119,7 +120,7 @@
     white-space: pre-line;
 
     & > * {
-        max-height: calc(46vh - 2 * var(--panel-pad-y));
+        height: 100%;
         overflow-y: auto;
         padding-right: 14px;
         scrollbar-width: thin;
@@ -213,9 +214,7 @@
 /* Contenedor externo que posiciona los botones y los puntos */
 .featured-carousel-wrapper {
     grid-area: image;
-    position: sticky;
-    top: calc(var(--nav-height) + var(--space-md));
-    align-self: start;
+    align-self: center;
     width: 100%;
     min-width: 0;
 }
@@ -403,10 +402,6 @@
         padding: var(--space-md);
     }
 
-    .featured-carousel-wrapper {
-        position: relative;
-        top: auto;
-    }
 
     .featured-nav-btn {
         opacity: 1;
@@ -425,10 +420,10 @@
     }
 
     .featured-panel {
-        min-height: 0;
+        height: auto;
 
         & > * {
-            max-height: none;
+            height: auto;
             overflow-y: visible;
         }
     }
