@@ -1,7 +1,11 @@
-/* Botón con barrido de color al hacer hover. Variantes: --primary, --secondary, --disabled */
+/* Botón con relleno circular que nace desde el punto donde entra el cursor (--bx/--by)
+   y se desplaza ligeramente hacia él (magnético). Variantes: --primary, --secondary, --disabled */
 .btn {
-    --btn-color: var(--color-btn-primary-bg);
-    --btn-text-hover: var(--color-btn-primary-text);
+    --btn-bg: var(--color-btn-primary-bg);
+    --btn-text: var(--color-btn-primary-text);
+    --btn-border: var(--color-btn-primary-bg);
+    --btn-fill: var(--color-btn-primary-fill);
+    --btn-text-hover: var(--color-text-on-accent);
 
     position: relative;
     z-index: 1;
@@ -9,48 +13,66 @@
     align-items: center;
     gap: 10px;
     width: fit-content;
-    padding: 12px 24px;
-    border: 1px solid var(--btn-color);
-    border-radius: var(--radius-sm);
-    background-color: transparent;
-    color: var(--color-text-primary);
+    padding: 14px 24px;
+    border: 1px solid var(--btn-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
     font-family: var(--font-mono);
     font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
-    transition: color var(--dur-base) ease;
+    transition:
+        color var(--dur-base) ease,
+        border-color var(--dur-base) ease,
+        translate var(--dur-slow) var(--ease-spring);
 
     &::before {
         content: '';
         position: absolute;
-        inset: 0;
+        left: var(--bx, 50%);
+        top: var(--by, 50%);
         z-index: -1;
-        background-color: var(--btn-color);
-        transform-origin: right;
-        transform: scaleX(0);
-        transition: transform 0.45s var(--ease-in-out);
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background-color: var(--btn-fill);
+        transform: translate(-50%, -50%);
+        transition: width 0.5s var(--ease-out), padding-bottom 0.5s var(--ease-out);
     }
 
     &:hover, &:focus-visible {
         color: var(--btn-text-hover);
+        border-color: var(--btn-fill);
+        transition:
+            color var(--dur-base) ease,
+            border-color var(--dur-base) ease,
+            translate 0.15s ease-out;
     }
 
     &:hover::before, &:focus-visible::before {
-        transform: scaleX(1);
-        transform-origin: left;
+        width: 260%;
+        height: 0;
+        padding-bottom: 260%;
     }
 }
 
 .btn--secondary {
-    --btn-color: var(--color-btn-secondary-bg);
-    --btn-text-hover: var(--color-btn-secondary-text);
+    --btn-bg: var(--color-btn-secondary-bg);
+    --btn-text: var(--color-btn-secondary-text);
+    --btn-border: var(--color-border-strong);
+    --btn-fill: var(--color-btn-secondary-fill);
+    --btn-text-hover: var(--color-bg);
 }
 
 .btn--disabled {
-    border-color: var(--color-text-muted);
-    background-color: var(--color-bg-surface);
-    color: var(--color-text-muted);
+    --btn-bg: transparent;
+    --btn-text: var(--color-text-muted);
+    --btn-border: var(--color-border);
+    border-style: dashed;
     cursor: not-allowed;
     pointer-events: none;
 

@@ -1,94 +1,136 @@
 .experience {
-    padding: 48px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     grid-template-areas: "experience education";
-    padding-bottom: var(--space-md);
+    gap: var(--space-xl);
+    align-items: start;
+    padding: var(--section-padding) var(--gutter);
 }
 
 .experience-card, .study-card {
-    margin-left: 20px;
-    margin-right: 20px;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: var(--space-sm);
 
-    h2 {
-        color: var(--color-text-primary);
-        font-family: var(--font-display);
-        font-size: 2.4rem;
+    & > h2 {
+        margin-bottom: var(--space-md);
     }
 }
 
 .experience-card { grid-area: experience; }
-.study-card { grid-area: education; }
 
-.experience-card-content, .study-card-content {
-    position: relative;
-    padding-left: 28px;
-    padding-bottom: 32px;
+/* Formación alinea su título con el de Experiencia (que lleva la etiqueta de índice encima) */
+.study-card {
+    grid-area: education;
+    padding-top: calc(var(--fs-xs) * 1.3 + var(--space-sm));
+
+    & > h2 {
+        font-family: var(--font-display);
+        font-size: var(--fs-h2);
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        color: var(--color-text-primary);
+    }
+}
+
+/* Experiencia: tarjetas con borde-linterna (fondo, borde y halo vienen de App.css) */
+.experience-card-content {
     display: flex;
     flex-direction: column;
+    padding: 22px 24px;
+    border-radius: var(--radius-md);
+}
 
+.experience-card-content, .study-card-content {
     h4 {
-        color: var(--color-text-primary);
         font-family: var(--font-display);
-        font-size: 1.4rem;
-        margin-bottom: 4px;
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: var(--color-text-primary);
     }
 
     span {
-        color: var(--color-text-secondary);
+        order: -1;
+        margin-bottom: 8px;
         font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 100;
-        margin-bottom: 12px;
+        font-size: var(--fs-xs);
+        color: var(--color-text-muted);
     }
 
     p {
         font-family: var(--font-body);
+        font-size: 0.92rem;
+        line-height: var(--lh-body);
         color: var(--color-text-secondary);
-        font-size: 0.9rem;
 
         &:first-of-type {
-            color: var(--color-text-primary);
-            font-size: 1rem;
+            margin: 2px 0 10px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--color-accent);
         }
     }
 }
 
-.experience-card-content::before, .study-card-content::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    z-index: 1;
-}
+/* Formación: línea de tiempo fina con nodos */
+.study-card-content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 var(--space-md) 28px;
 
-.experience-card-content::after, .study-card-content::after{
-    content: '';
-    position: absolute;
-    left: 4px;
-    top: 6px;
-    bottom: 0;
-    width: 2px;
-    background: var(--color-accent);
-    z-index: 0;
-}
+    p:first-of-type {
+        margin-bottom: 0;
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        color: var(--color-text-secondary);
+    }
 
-.experience-card-content:last-child::after, .study-card-content:last-child::after {
-    display: none;
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 3px;
+        z-index: 1;
+        width: 9px;
+        height: 9px;
+        border: 1px solid var(--color-text-muted);
+        border-radius: 50%;
+        background-color: var(--color-bg);
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 4px;
+        top: 14px;
+        bottom: 0;
+        width: 1px;
+        background: linear-gradient(var(--color-border-strong), var(--color-border));
+    }
+
+    /* El último (estudio en curso) se enciende */
+    &:last-child::before {
+        border-color: var(--color-accent);
+        background-color: var(--color-accent);
+        box-shadow: 0 0 10px var(--color-accent-glow);
+    }
+
+    &:last-child::after {
+        display: none;
+    }
 }
 
 @media (max-width: 900px) {
     .experience {
         grid-template-columns: 1fr;
         grid-template-areas: "experience" "education";
-        align-items: center;
-        gap: 8px;
+        gap: var(--space-lg);
+        padding-block: var(--space-lg);
+    }
+
+    .study-card {
+        padding-top: 0;
     }
 }

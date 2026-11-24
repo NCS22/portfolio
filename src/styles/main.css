@@ -11,7 +11,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: var(--space-lg);
+    scroll-padding-top: calc(var(--nav-height) + var(--space-sm));
 }
 
 img, svg {
@@ -33,89 +33,105 @@ button {
    ========================================================================== */
 :root {
 
-    /* Fondos */
-    --color-bg: #181818;           /* fondo base */
-    --color-bg-alt: #211c18;       /* complementario al fondo, para alternar secciones */
-    --color-bg-surface: #2a241e;   /* superficie elevada: tarjetas, inputs */
-    --color-border: #33302c;       /* bordes y divisores sutiles */
-    --color-bg-comp: #ece5de;      /* sección en contraste (skills) */
+    /* Fondos — negro profundo; las secciones son transparentes para que se vea la malla de puntos */
+    --color-bg: #050505;
+    --color-bg-alt: #0a0a0a;
+    --color-bg-surface: rgba(14, 14, 14, 0.82);   /* tarjetas: dejan intuir los puntos */
+    --color-border: #1f1f1f;
+    --color-border-strong: #333333;
+    --color-bg-comp: transparent;
+
+    /* Malla de puntos */
+    --dot-spacing: 28px;                 /* debe coincidir con SPACING en DotField.jsx */
+    --color-dot-base: #262626;
 
     /* Texto */
-    --color-text-primary: #f2ede6;    /* blanco roto cálido, no blanco puro */
-    --color-text-secondary: #a9a099;  /* gris cálido medio */
-    --color-text-muted: #7d756e;      /* elementos deshabilitados */
-    --color-text-on-accent: #181818;  /* texto sobre fondos de acento */
+    --color-text-primary: #ededed;
+    --color-text-secondary: #8c8c8c;
+    --color-text-muted: #5a5a5a;
+    --color-text-on-accent: #050505;
 
-    /* Acento principal — camel/naranja */
-    --color-accent: #c17a44;
-    --color-accent-hover: #d68a52;
-
-    /* Acento secundario — azul apagado, complementario */
-    --color-accent-secondary: #5b7c99;
-    --color-accent-secondary-hover: #7fa0ba;
+    /* Acento — naranja, uso muy puntual */
+    --color-accent: #ff6b2c;
+    --color-accent-hover: #ff8752;
+    --color-accent-glow: rgba(255, 107, 44, 0.35);
+    --color-accent-secondary: #ededed;
+    --color-accent-secondary-hover: #ffffff;
 
     /* Botones */
-    --color-btn-primary-bg: var(--color-accent);
-    --color-btn-primary-text: var(--color-text-on-accent);
-    --color-btn-secondary-bg: var(--color-accent-secondary);
-    --color-btn-secondary-text: var(--color-text-on-accent);
+    --color-btn-primary-bg: #ededed;
+    --color-btn-primary-text: #050505;
+    --color-btn-primary-fill: var(--color-accent);
+    --color-btn-secondary-bg: transparent;
+    --color-btn-secondary-text: #ededed;
+    --color-btn-secondary-fill: #ededed;
 
     /* Controles del carrusel */
-    --color-control-bg: var(--color-text-primary);
-    --color-control-text: var(--color-bg);
-    --color-dot: var(--color-text-muted);
+    --color-control-bg: rgba(5, 5, 5, 0.7);
+    --color-control-text: #ededed;
+    --color-dot: #333333;
 
     /* Foco accesible */
-    --color-focus: var(--color-accent-hover);
+    --color-focus: var(--color-accent);
 
     /* Familias */
-    --font-display: 'Italiana', serif;
-    --font-display-bold: 'Fraunces', serif;
-    --font-body: 'Jost', sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-display-bold: var(--font-display);
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
     /* Escala tipográfica */
-    --fs-hero: clamp(2.75rem, 6vw, 4.5rem);
-    --fs-h1: clamp(2rem, 4vw, 3rem);
-    --fs-h2: clamp(1.5rem, 3vw, 2rem);
+    --fs-hero: clamp(2.75rem, 7vw, 6rem);
+    --fs-h1: clamp(2.25rem, 4.5vw, 3.75rem);
+    --fs-h2: clamp(1.5rem, 2.5vw, 2rem);
     --fs-body: 1rem;
     --fs-small: 0.875rem;
     --fs-xs: 0.75rem;
 
     /* Line-height */
-    --lh-heading: 1.1;
-    --lh-body: 1.65;
+    --lh-heading: 1;
+    --lh-body: 1.7;
 
     /* Espaciado */
     --space-xs: 8px;
     --space-sm: 16px;
     --space-md: 24px;
     --space-lg: 48px;
-    --space-xl: 64px;
-    --section-padding: var(--space-lg);
+    --space-xl: 112px;
+    --section-padding: var(--space-xl);
+    --content-width: 1200px;
+    --gutter: max(var(--space-md), calc((100% - var(--content-width)) / 2));
+    --nav-height: 64px;
 
     /* Radios */
-    --radius-sm: 5px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
     --radius-pill: 999px;
 
-    /* Sombras */
-    --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.15);
-    --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.1);
+    /* Sombras — luz en lugar de sombra */
+    --shadow-sm: 0 0 0 1px var(--color-border);
+    --shadow-md: 0 20px 60px -20px rgba(0, 0, 0, 0.8);
 
     /* Movimiento */
     --dur-fast: 0.2s;
     --dur-base: 0.4s;
-    --dur-slow: 0.6s;
-    --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+    --dur-slow: 0.8s;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body {
     background-color: var(--color-bg);
     color: var(--color-text-primary);
     font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+    background-color: var(--color-accent);
+    color: var(--color-text-on-accent);
 }
 
 :focus-visible {
@@ -123,11 +139,38 @@ body {
     outline-offset: 3px;
 }
 
-/* [data-reveal] lo gestiona useReveal(). La base no anima: cada diseño decide. */
+/* Con el cursor personalizado activo se oculta el nativo (lo gestiona Cursor.jsx) */
+.has-custom-cursor,
+.has-custom-cursor * {
+    cursor: none !important;
+}
+
+/* Entrada: los [data-reveal] aparecen desenfocados y se enfocan al entrar en pantalla */
+[data-reveal] {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(28px);
+    transition:
+        opacity var(--dur-slow) var(--ease-out),
+        filter var(--dur-slow) var(--ease-out),
+        transform var(--dur-slow) var(--ease-out);
+}
+
+[data-reveal].is-revealed {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        filter: none;
+        transform: none;
     }
 
     *, *::before, *::after {

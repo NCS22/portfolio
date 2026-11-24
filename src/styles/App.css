@@ -1,5 +1,193 @@
 .page-top {
   display: flex;
   flex-direction: column;
-  min-height: 100dvh;
+  min-height: calc(100dvh - var(--nav-height));
+}
+
+/* ---------- Fondo de puntos ----------
+   La malla base es este background (coste cero); DotField pinta encima solo los puntos iluminados */
+.dotfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--color-dot-base) 1px, transparent 1.6px);
+  background-size: var(--dot-spacing) var(--dot-spacing);
+
+  /* Viñeta para dar profundidad */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, transparent 40%, var(--color-bg) 100%);
+  }
+}
+
+.dotfield-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Cursor personalizado ---------- */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.cursor-visible .cursor-dot,
+.cursor-visible .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-dot::before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background-color: var(--color-text-primary);
+  transition: transform var(--dur-fast) ease;
+}
+
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(237, 237, 237, 0.35);
+  border-radius: 50%;
+  transition:
+    width var(--dur-base) var(--ease-out),
+    height var(--dur-base) var(--ease-out),
+    margin var(--dur-base) var(--ease-out),
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+/* Sobre un elemento interactivo el anillo crece, se tiñe de acento y el punto desaparece */
+.cursor-hover .cursor-ring::before {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: var(--color-accent);
+  background-color: rgba(255, 107, 44, 0.08);
+}
+
+.cursor-hover .cursor-dot::before {
+  transform: scale(0);
+}
+
+.cursor-down .cursor-ring::before {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+}
+
+.cursor-label-text {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--color-accent);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.cursor-label .cursor-label-text {
+  opacity: 1;
+}
+
+/* ---------- Títulos de sección: índice en mono ---------- */
+.projects-title,
+.skills-title,
+.experience-card > h2,
+.contact-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-h1);
+  font-weight: 600;
+  line-height: var(--lh-heading);
+  letter-spacing: -0.04em;
+  color: var(--color-text-primary);
+
+  &::before {
+    display: block;
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+  }
+}
+
+.projects-title::before { content: "[01] — proyectos" / ""; }
+.skills-title::before { content: "[02] — stack" / ""; }
+.experience-card > h2::before { content: "[03] — trayectoria" / ""; }
+.contact-title::before { content: "[04] — contacto" / ""; }
+
+/* ---------- Borde-linterna ----------
+   useInteractions escribe --mx/--my; el borde se ilumina en naranja justo bajo el cursor
+   y un halo blanco muy tenue ilumina el interior */
+.featured,
+.project-card,
+.contact-item,
+.experience-card-content,
+.featured-panel {
+  position: relative;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg-surface);
+  background-image: radial-gradient(480px circle at var(--mx, -999px) var(--my, -999px), rgba(255, 255, 255, 0.05), transparent 60%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    background: radial-gradient(240px circle at var(--mx, -999px) var(--my, -999px), var(--color-accent), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-base) ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ---------- Inclinación 3D ----------
+   useInteractions escribe --rx/--ry (giro) y --gx/--gy (posición del reflejo) */
+.featured-slider-container,
+.project-card-img,
+.hero-overlay-image {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform var(--dur-slow) var(--ease-out), filter var(--dur-slow) ease;
+
+  &:hover {
+    transition-duration: 0.15s, var(--dur-slow);
+  }
+}
+
+/* ---------- Magnético ----------
+   Se usa la propiedad `translate` (independiente de `transform`) para no pisar otros efectos */
+.btn,
+.nav-brand,
+.featured-nav-btn,
+.footer-links a,
+.project-web-redirect {
+  translate: var(--mag-x, 0) var(--mag-y, 0);
 }

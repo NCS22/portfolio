@@ -1,77 +1,72 @@
 .skills {
-    background: var(--color-bg-comp);
-    padding: 48px 0;
     display: flex;
-    flex: 1;
     flex-direction: column;
+    gap: var(--space-lg);
+    padding: var(--section-padding) 0;
+    border-block: 1px solid var(--color-border);
 }
 
-.skills-title {
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: 2.5rem;
-    color: var(--color-accent-secondary);
+.skills-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding-inline: var(--gutter);
 }
 
 .skills-desc {
-    text-align: center;
+    max-width: 40ch;
     font-family: var(--font-body);
-    font-style: italic;
+    font-size: 0.95rem;
     color: var(--color-text-secondary);
-    padding-left: 6px;
-    padding-right: 6px;
-
-    &::before {
-        content: "—";
-        color: var(--color-accent-secondary);
-        font-weight: bold;
-        display: inline-block;
-        width: 1em;
-        margin-right: 0.4em;
-    }
 }
 
 .skills-content {
-    padding-top: 24px;
     display: flex;
-    gap: 12px;
-    justify-content: space-evenly;
 }
 
+/* Bordes difuminados; padding vertical para que el icono pueda elevarse sin recortarse */
 .skills-scroll {
-    overflow-x: hidden;
+    overflow: hidden;
+    width: 100%;
+    padding-block: 20px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .skills-scroll-track {
     display: flex;
-    gap: 48px;
+    gap: 64px;
     width: max-content;
-    animation: marquee 40s linear infinite;
+    animation: marquee 50s linear infinite;
 
     &:hover {
         animation-play-state: paused;
     }
-
 }
 
 @keyframes marquee {
-    0%{
-        transform: translateX(0);
-    }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
 
-    100% {
-        transform: translateX(-50%);
+/* Apagados como siluetas grises uniformes (contrast(0) iguala logos claros y oscuros);
+   al pasar el ratón recuperan su color, suben y proyectan un halo de acento */
+.skills-icon {
+    height: 52px;
+    width: auto;
+    flex-shrink: 0;
+    filter: grayscale(1) contrast(0) brightness(1.5) opacity(0.4) drop-shadow(0 0 0 transparent);
+    transition: filter var(--dur-base) ease, transform var(--dur-base) var(--ease-spring);
+
+    &:hover {
+        filter: grayscale(0) contrast(1) brightness(1) opacity(1) drop-shadow(0 0 14px var(--color-accent-glow));
+        transform: translateY(-8px) scale(1.12);
     }
 }
 
-.skills-icon {
-    height: 64px;
-    width: auto;
-    flex-shrink: 0;
-    filter: grayscale(1) opacity(0.6);
-    transition: filter var(--dur-fast) ease;
-
-    &:hover {
-        filter: grayscale(0) opacity(1);
+@media (max-width: 900px) {
+    .skills {
+        padding-block: var(--space-lg);
     }
 }
