@@ -1,56 +1,83 @@
 import { useEffect, useRef } from "react";
 
-// Cursor decorativo que sigue al puntero con algo de inercia y crece sobre elementos interactivos.
-// Solo se activa con ratón (pointer: fine) y sin prefers-reduced-motion; el cursor nativo se mantiene.
+const INTERACTIVE = "a, button, [role='tab'], label";
+
+// Etiqueta que muestra el anillo según el elemento bajo el cursor
+function labelFor(el) {
+    if (!el) return "";
+    if (el.matches("a[download]")) return "↓";
+    if (el.matches("a[target='_blank']")) return "↗";
+    return "";
+}
+
+// Cursor personalizado: un punto que sigue al puntero exactamente y un anillo que lo sigue con inercia.
+// Sustituye al cursor nativo solo con ratón (pointer: fine) y sin prefers-reduced-motion.
 function Cursor() {
-    const ref = useRef(null);
+    const dotRef = useRef(null);
+    const ringRef = useRef(null);
+    const labelRef = useRef(null);
 
     useEffect(() => {
         const finePointer = window.matchMedia("(pointer: fine)").matches;
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const el = ref.current;
-        if (!finePointer || reducedMotion || !el) return;
+        const dot = dotRef.current;
+        const ring = ringRef.current;
+        const label = labelRef.current;
+        if (!finePointer || reducedMotion || !dot || !ring) return;
 
-        let targetX = 0, targetY = 0, x = 0, y = 0;
+        const root = document.documentElement;
+        root.classList.add("has-custom-cursor");
+
+        let targetX = -100, targetY = -100, x = -100, y = -100;
         let frame = 0;
 
-        // El bucle se detiene solo cuando el cursor alcanza al puntero
         const tick = () => {
-            x += (targetX - x) * 0.2;
-            y += (targetY - y) * 0.2;
-            el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+            x += (targetX - x) * 0.18;
+            y += (targetY - y) * 0.18;
+            ring.style.transform = `translate3d(${x}px, ${y}px, 0)`;
             frame = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.1 ? requestAnimationFrame(tick) : 0;
         };
 
         const onMove = (e) => {
             targetX = e.clientX;
             targetY = e.clientY;
-            el.classList.add("cursor--visible");
-            el.classList.toggle("cursor--active", !!e.target.closest("a, button, [role='tab']"));
+            dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+            root.classList.add("cursor-visible");
+
+            const interactive = e.target.closest?.(INTERACTIVE);
+            root.classList.toggle("cursor-hover", !!interactive);
+            const text = labelFor(interactive);
+            if (label.textContent !== text) label.textContent = text;
+            root.classList.toggle("cursor-label", !!text);
+
             if (!frame) frame = requestAnimationFrame(tick);
         };
-        const onLeave = () => el.classList.remove("cursor--visible");
-        const onDown = () => el.classList.add("cursor--pressed");
-        const onUp = () => el.classList.remove("cursor--pressed");
+        const onLeave = () => root.classList.remove("cursor-visible");
+        const onDown = () => root.classList.add("cursor-down");
+        const onUp = () => root.classList.remove("cursor-down");
 
         window.addEventListener("pointermove", onMove, { passive: true });
         window.addEventListener("pointerdown", onDown);
         window.addEventListener("pointerup", onUp);
-        document.documentElement.addEventListener("pointerleave", onLeave);
+        root.addEventListener("pointerleave", onLeave);
 
         return () => {
             cancelAnimationFrame(frame);
             window.removeEventListener("pointermove", onMove);
             window.removeEventListener("pointerdown", onDown);
             window.removeEventListener("pointerup", onUp);
-            document.documentElement.removeEventListener("pointerleave", onLeave);
+            root.removeEventListener("pointerleave", onLeave);
+            root.classList.remove("has-custom-cursor", "cursor-visible", "cursor-hover", "cursor-label", "cursor-down");
         };
     }, []);
 
     return (
-        <div ref={ref} className="cursor" aria-hidden="true">
-            <span className="cursor-dot" />
-        </div>
+        <>
+            <div ref={ringRef} className="cursor-ring" aria-hidden="true">
+                <span ref={labelRef} className="cursor-label-text" />
+            </div>
+            <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+        </>
     );
 }
 

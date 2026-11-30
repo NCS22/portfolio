@@ -1,78 +1,66 @@
 .contact {
     padding: var(--section-padding) var(--gutter);
+    border-top: 1px solid var(--color-border);
     min-width: 0;
-    text-align: center;
-}
-
-.contact .contact-title {
-    margin-inline: auto;
-    font-size: clamp(3rem, 9vw, 7rem);
 }
 
 .contact-desc {
-    margin: var(--space-md) 0 var(--space-lg);
+    margin: var(--space-sm) 0 var(--space-lg);
     font-family: var(--font-body);
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-size: 1.05rem;
     color: var(--color-text-secondary);
 }
 
-/* Cuatro pegatinas de colores, cada una girada a su manera */
 .contact-card {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: var(--space-md);
-    text-align: left;
+    gap: var(--space-sm);
 }
 
+/* Fondo, borde y linterna vienen de App.css */
 .contact-item {
-    --tint: var(--color-lime);
-    --tilt: -2deg;
-
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     min-width: 0;
     padding: 22px;
-    border: var(--border);
     border-radius: var(--radius-md);
-    background-color: var(--tint);
-    box-shadow: var(--shadow-md);
-    transform: rotate(var(--tilt));
-    transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-bounce);
-
-    &:nth-child(2) { --tint: var(--color-yellow); --tilt: 1.5deg; }
-    &:nth-child(3) { --tint: #ffc2dc; --tilt: -1deg; }
-    &:nth-child(4) { --tint: #d9ccff; --tilt: 2deg; }
-
-    &:hover {
-        transform: rotate(0) translateY(-8px) scale(1.03);
-        box-shadow: var(--shadow-lg);
-    }
 }
 
 .contact-label {
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-ink);
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    color: var(--color-text-muted);
+
+    &::before {
+        content: '// ' / '';
+    }
 }
 
 .contact-value {
     font-family: var(--font-display);
-    font-size: 1.15rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    color: var(--color-ink);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-text-primary);
     overflow-wrap: anywhere;
 }
 
-/* Sobre las tarjetas de color, el trazo de rotulador es blanco */
 .contact-link {
-    --marker: #ffffff;
     width: fit-content;
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-accent), var(--color-accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0 1px;
+    transition: background-size var(--dur-base) var(--ease-out), color var(--dur-fast) ease;
+}
+
+.contact-link:hover, .contact-link:focus-visible {
+    color: var(--color-accent);
+    background-size: 100% 1px;
 }
 
 @media (max-width: 900px) {

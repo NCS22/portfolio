@@ -5,9 +5,10 @@ import Skills from "./sections/Skills"
 import Experience from "./sections/Experience"
 import Contacto from "./components/Contacto"
 import Footer from "./components/Footer"
+import DotField from "./components/DotField"
 import Cursor from "./components/Cursor"
-import Ticker from "./components/Ticker"
 import useReveal from "./hooks/useReveal"
+import useInteractions from "./hooks/useInteractions"
 
 import './styles/App.css'
 import './styles/Buttons.css'
@@ -21,20 +22,20 @@ import './styles/Contacto.css'
 
 function App() {
   useReveal();
+  useInteractions();
 
   return (
     <>
+      <DotField/>
       <Cursor/>
       <NavBar/>
       <div className="page-top" id="top">
         <Hero/>
       </div>
-      <Ticker tone="lime"/>
       <main>
         <Projects/>
         <Skills/>
         <Experience/>
-        <Ticker tone="pink" reverse/>
         <Contacto/>
       </main>
       <Footer/>

@@ -1,69 +1,48 @@
-/* Sección violeta con dos filas de pegatinas que corren en sentidos opuestos */
 .skills {
     display: flex;
     flex-direction: column;
     gap: var(--space-lg);
     padding: var(--section-padding) 0;
-    border-block: var(--border);
-    background: var(--color-bg-comp);
-    overflow: hidden;
+    border-block: 1px solid var(--color-border);
 }
 
 .skills-top {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-sm);
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: var(--space-md);
     padding-inline: var(--gutter);
-    text-align: center;
-}
-
-.skills .skills-title {
-    font-size: var(--fs-h1);
-    color: var(--color-lime);
-    -webkit-text-stroke: 2px var(--color-ink);
-    paint-order: stroke fill;
-    text-shadow: 5px 5px 0 var(--color-ink);
-    transform: rotate(-2deg);
 }
 
 .skills-desc {
-    max-width: 44ch;
+    max-width: 40ch;
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-weight: 500;
-    color: #ffffff;
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
 }
 
 .skills-content {
     display: flex;
-    flex-direction: column;
-    gap: 18px;
-    transform: rotate(-2deg);
 }
 
-/* Padding generoso para que las pegatinas no se recorten al girar y crecer en hover;
-   el margen negativo compensa para que las filas sigan juntas */
+/* Bordes difuminados; padding vertical para que el icono pueda elevarse sin recortarse */
 .skills-scroll {
     overflow: hidden;
-    padding-block: 26px;
-    margin-block: -18px;
+    width: 100%;
+    padding-block: 20px;
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
 }
 
 .skills-scroll-track {
     display: flex;
-    gap: 18px;
+    gap: 64px;
     width: max-content;
-    animation: marquee 45s linear infinite;
-}
+    animation: marquee 50s linear infinite;
 
-.skills-scroll-track--reverse {
-    animation-direction: reverse;
-    animation-duration: 55s;
-}
-
-.skills-content:hover .skills-scroll-track {
-    animation-play-state: paused;
+    &:hover {
+        animation-play-state: paused;
+    }
 }
 
 @keyframes marquee {
@@ -71,55 +50,23 @@
     to { transform: translateX(-50%); }
 }
 
-/* Cada skill es una pegatina con icono + nombre */
-.skills-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
+/* Apagados como siluetas grises uniformes (contrast(0) iguala logos claros y oscuros);
+   al pasar el ratón recuperan su color, suben y proyectan un halo de acento */
+.skills-icon {
+    height: 52px;
+    width: auto;
     flex-shrink: 0;
-    padding: 10px 20px 10px 12px;
-    border: var(--border);
-    border-radius: var(--radius-pill);
-    background-color: var(--color-bg);
-    box-shadow: var(--shadow-sm);
-    transition: transform var(--dur-base) var(--ease-spring), background-color var(--dur-fast) ease;
-
-    &:nth-child(5n + 2) { background-color: var(--color-lime); }
-    &:nth-child(5n + 4) { background-color: var(--color-yellow); }
+    filter: grayscale(1) contrast(0) brightness(1.5) opacity(0.4) drop-shadow(0 0 0 transparent);
+    transition: filter var(--dur-base) ease, transform var(--dur-base) var(--ease-spring);
 
     &:hover {
-        transform: rotate(-8deg) scale(1.12);
-        background-color: var(--color-pink);
+        filter: grayscale(0) contrast(1) brightness(1) opacity(1) drop-shadow(0 0 14px var(--color-accent-glow));
+        transform: translateY(-8px) scale(1.12);
     }
-}
-
-.skills-scroll-track--reverse .skills-chip:nth-child(5n + 1) { background-color: #ffc2dc; }
-
-.skills-icon {
-    width: 36px;
-    height: 36px;
-    object-fit: contain;
-}
-
-.skills-chip-name {
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    font-weight: 700;
-    white-space: nowrap;
-    color: var(--color-ink);
 }
 
 @media (max-width: 900px) {
     .skills {
         padding-block: var(--space-lg);
-    }
-
-    .skills-chip {
-        padding: 8px 16px 8px 10px;
-    }
-
-    .skills-icon {
-        width: 28px;
-        height: 28px;
     }
 }
