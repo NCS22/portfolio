@@ -8,8 +8,10 @@ function ProjectRow({ project, index }) {
     const number = String(index + 1).padStart(2, "0");
     const hasLinks = links.repo || links.web;
 
+    // El estado va en data-open y no en className: useReveal añade is-revealed fuera de React
+    // y un className que cambia lo borraría al re-renderizar
     return (
-        <li id={id} className={`project-row${open ? " is-open" : ""}`} data-reveal>
+        <li id={id} className="project-row" data-open={open} data-reveal>
             <div className="project-row-header">
                 <span className="project-row-num" aria-hidden="true">{number}</span>
                 <h3 className="project-row-title">
