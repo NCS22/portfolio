@@ -138,11 +138,8 @@
 /* ---------- Borde-linterna ----------
    useInteractions escribe --mx/--my; el borde se ilumina en naranja justo bajo el cursor
    y un halo blanco muy tenue ilumina el interior */
-.featured,
-.project-card,
 .contact-item,
-.experience-card-content,
-.featured-panel {
+.experience-card-content {
   position: relative;
   border: 1px solid var(--color-border);
   background-color: var(--color-bg-surface);
@@ -171,8 +168,6 @@
 
 /* ---------- Inclinación 3D ----------
    useInteractions escribe --rx/--ry (giro) y --gx/--gy (posición del reflejo) */
-.featured-slider-container,
-.project-card-img,
 .hero-overlay-image {
   transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform var(--dur-slow) var(--ease-out), filter var(--dur-slow) ease;
@@ -186,8 +181,7 @@
    Se usa la propiedad `translate` (independiente de `transform`) para no pisar otros efectos */
 .btn,
 .nav-brand,
-.featured-nav-btn,
 .footer-links a,
-.project-web-redirect {
+.project-link {
   translate: var(--mag-x, 0) var(--mag-y, 0);
 }

@@ -1,66 +1,175 @@
 [
   {
-    "id": "cheap-station",
-    "featured": true,
-    "featuredOrder": 1,
-    "title": "Cheap Station",
-    "tagline": "Buscador de gasolineras con precios más baratos alrededor de tu zona o del CP a elección. ",
-    "problem": "Como estudiante que vive en una isla, sé lo difícil que es moverse sin tener coche, pero cuando uno piensa que el coche es la solución a todos los problemas, aparece otro mucho mayor: la gasolina y su precio.\nConstruí Cheap Station con la idea de evitarme la tarea de perder tiempo y dinero todos los meses buscando una opción cercana que me ayudara a ahorrar unos euros al mes en pagar precios desorbitados.",
-    "decisions": [
-      "Para mantener los precios siempre actualizados decidimos no crear ni base de datos ni backend: la aplicación descarga directamente el listado oficial del Ministerio y lo guarda en localStorage durante 30 minutos, de modo que el usuario ve datos frescos sin que tengamos que sincronizar ni mantener nada en un servidor.",
-      "La aplicación se desarrolló como una SPA estática con Vite, React, TypeScript y Tailwind CSS. Al no depender de ningún servidor propio, puede desplegarse en cualquier hosting estático, y el hecho de que fuera un proyecto de aprendizaje influyó en la elección de un stack moderno de frontend.",
-      "Para convertir un código postal en un punto de búsqueda fiable implementamos una cascada de geocodificación: primero el centroide del código postal en Nominatim y, si falla, un centroide robusto calculado con todos los lugares de Zippopotam. Esta decisión surgió de un error real: con el código ###28 (no lo menciono entero por motivos de privacidad), tomar el primer lugar devuelto situaba la búsqueda a 34,6 km del punto real.",
-      "Además del código postal, añadimos la búsqueda por ubicación GPS con una única lectura de posición, y solo se ofrece en contextos seguros (HTTPS o localhost). Cada fallo, como permiso denegado, falta de señal o tiempo agotado, tiene su propio mensaje, y si no se puede obtener el nombre de la localidad, la búsqueda continúa igualmente.",
-      "Las distancias se calculan en línea recta con la fórmula de Haversine, suficiente para ordenar las estaciones cercanas, y delegamos en Google Maps el cálculo de la ruta real con un enlace \"Cómo llegar\" en cada resultado."
+    "id": "escandallo-app",
+    "title": "Escandallo App",
+    "summary": "Aplicación de escritorio para Windows que genera con IA propuestas gastronómicas (platos, menús y pases) con su escandallo completo: ingredientes, cantidades, costes y alérgenos, exportables a Excel.",
+    "period": "Nov. – Dic. 2026",
+    "status": "Privado",
+    "stack": ["Electron", "React", "TypeScript", "Tailwind CSS", "Zod", "API de Anthropic", "Vitest"],
+    "highlights": [
+      "Hecha para el chef ejecutivo de un hotel de lujo sin experiencia con IA: nunca escribe un prompt, elige opciones y obtiene la propuesta.",
+      "Importa menús desde Word y genera el Excel de alérgenos con la plantilla del propio hotel.",
+      "Escandallo editable: el chef corrige cantidad, merma o precio y el coste por ración se recalcula al instante."
     ],
-    "result": "Aplicación web completamente funcional y sin registro para encontrar las gasolineras más baratas de España: permite buscar por código postal o por ubicación GPS, elegir combustible y radio de búsqueda, y muestra las 20 estaciones más baratas cercanas ordenadas por precio, con su distancia, dirección, horario y un enlace para llegar hasta ellas. Los precios proceden siempre de la fuente oficial del Ministerio, la interfaz está pensada para usarse cómodamente desde el móvil y el proyecto queda listo para desplegarse como sitio estático.",
-    "stack": ["TypeScript", "React", "HTML5", "CSS3", "npm", "API", "Opencode"],
-    "links": { "repo": "https://github.com/NCS22/cheap-station", "web": "https://cheap-station.vercel.app/" },
-    "images": [
-      {"src": "/projects/cheap-station-feed.webp", "alt": "Cheap Station - Feed principal" }, 
-      {"src": "/projects/cheap-station-phone.webp", "alt": "Cheap Station - Búsqueda teléfono móvil" }
-    ]
+    "challenges": [
+      {
+        "problem": "Los costes por ración que daba la IA no eran fiables.",
+        "solution": "La IA solo propone un precio de mercado por kg, litro o unidad; la app calcula el coste con la merma y lo marca siempre como estimado."
+      },
+      {
+        "problem": "Respuestas del modelo con un formato incorrecto.",
+        "solution": "Salida estructurada validada con Zod, un intento de reparación y, si falla, un error claro: nunca se guarda una respuesta inválida."
+      },
+      {
+        "problem": "Proteger la clave de API en una app instalada.",
+        "solution": "Solo la lee el proceso principal, cifrada con safeStorage; nunca llega a la interfaz ni al instalador."
+      }
+    ],
+    "approach": "Arquitectura Electron por capas (interfaz aislada, IPC tipado y backend local) con los esquemas Zod como única fuente de verdad. Desarrollo por fases con fecha de entrega cerrada, asistido por agentes de IA y entregado como instalador de Windows.",
+    "note": "Desarrollo privado para un cliente: sin enlaces públicos.",
+    "links": {}
+  },
+  {
+    "id": "cosas-de-maruja",
+    "title": "Cosas de Maruja",
+    "summary": "Rediseño web para una empresa de alquiler de menaje y organización de bodas en Tenerife, con un panel para que la propietaria edite textos, fotos y bodas sobre la propia web.",
+    "period": "Nov. – Dic. 2026",
+    "status": "Privado",
+    "stack": ["React", "Vite", "Tailwind CSS", "React Router", "Motion", "PHP", "JSON"],
+    "highlights": [
+      "Edición directa sobre la web: la propietaria pulsa un texto o una foto y lo cambia, sin formularios por página.",
+      "Versiones guardadas con nombre y fecha más un borrador automático; publica la que elija.",
+      "Rebranding completo con su nueva identidad: logos, paleta y tipografía de marca."
+    ],
+    "challenges": [
+      {
+        "problem": "El hosting solo ejecuta PHP y ya aloja la web actual en WordPress.",
+        "solution": "API en PHP sin base de datos (contenido en JSON) junto al WordPress, con los datos fuera de la demo para que redesplegar no los borre."
+      },
+      {
+        "problem": "Un panel de administración expuesto a internet.",
+        "solution": "Revisión con el OWASP Top 10: validación de todo lo que se guarda, límites de acceso y cabeceras de seguridad."
+      }
+    ],
+    "approach": "Un cambio por spec, con el contenido separado de los componentes y auditorías de rendimiento con Lighthouse. Una demo pensada para presentarse a la clienta en dos semanas.",
+    "note": "Desarrollo privado para un cliente: sin enlaces públicos.",
+    "links": {}
+  },
+  {
+    "id": "cheap-station",
+    "title": "Cheap Station",
+    "summary": "Buscador de las gasolineras más baratas de España por código postal o GPS, con los precios oficiales del Ministerio y sin registro.",
+    "period": "Sep. – Oct. 2026",
+    "stack": ["React", "TypeScript", "Tailwind CSS", "Vite", "API REST", "OpenCode"],
+    "highlights": [
+      "Muestra las 20 estaciones más baratas del radio elegido, con distancia, horario y un enlace «Cómo llegar».",
+      "Sin backend ni base de datos: descarga el listado oficial (unas 11.500 estaciones) y lo guarda 30 minutos en localStorage."
+    ],
+    "challenges": [
+      {
+        "problem": "Un código postal situaba la búsqueda a 34,6 km del punto real.",
+        "solution": "Geocodificación en cascada: el centroide oficial del código postal en Nominatim y, si falla, un centroide robusto con todos los lugares de Zippopotam."
+      },
+      {
+        "problem": "Fallos del GPS: permiso denegado, sin señal o tiempo agotado.",
+        "solution": "Un mensaje propio para cada fallo; la búsqueda sigue aunque no se obtenga el nombre de la localidad."
+      }
+    ],
+    "approach": "SPA estática mobile-first con todo el acceso a red aislado en servicios. Desarrollada con agentes de OpenCode guiados por un AGENTS.md (Spec-Driven Development).",
+    "links": { "repo": "https://github.com/NCS22/cheap-station", "web": "https://cheap-station.vercel.app/" }
   },
   {
     "id": "petcare",
-    "featured": true,
-    "featuredOrder": 2,
     "title": "PetCare",
-    "tagline": "Red social full-stack para dueños de mascotas y empresas del sector",
-    "problem": "No existe una plataforma accesible y gratuita que integre en una misma aplicación la gestión de mascotas con contenido ilustrativo referente al mundo animal, con grandes y pequeñas empresas del sector y con usuarios con un mismo interés común: la fauna de nuestro planeta.\nEn PetCare propusimos la idea de generar una gran comunidad creando una aplicación que pudiera hacer todo esto sin necesidad de tener la información ni gestión desperdigada en varias herramientas.",
-    "decisions": [
-      "Para mantener la aplicación viva decidimos implementar foros y artículos con AJAX, de modo que la nueva información se cargara periódicamente sin necesidad de que los usuarios recargaran la página.",
-      "De la misma forma, implementamos chats entre usuarios haciendo uso de websockets para notificaciones instantaneas con una infraestructura que funciona.",
-      "La arquitectura de la aplicación se desarrolló con HTML/CSS/JS vanilla, Node.js y MySQL. Aunque no son las herramientas más convencionales para una aplicación tan grande, el hecho de haber sido un proyecto acádemico influyó mucho a la hora de escoger dicho stack.",
-      "PetCare cuenta con una clara distinción de roles. Por un lado están los usuarios que hacen uso pleno de la aplicación, las empresas que buscan gestionar sus negocios y citas desde dentro y finalmente los administradores cuyo objetivo es gestionar el correcto funcionamiento y el cumplimiento de las normas por parte de los usuarios.",
-      "La aplicación fue testeada mediante pruebas unitarias, pruebas de integración, pruebas manuales y pruebas con usuarios para un mayor nivel de fiabilidad y calidad."
+    "summary": "Red social full-stack (TFG) para dueños de mascotas, empresas del sector y administradores: gestión de mascotas, foros, artículos, citas y chat.",
+    "period": "Oct. 2025 – Jun. 2026",
+    "stack": ["JavaScript", "Node.js", "Express", "MySQL", "jQuery", "WebSockets", "Jest"],
+    "highlights": [
+      "Tres roles con permisos propios: usuarios, empresas que gestionan su negocio y sus citas, y administradores que moderan contenido y reportes.",
+      "Chat y notificaciones en tiempo real con WebSockets."
     ],
-    "result": "Aplicación completamente funcional para usuarios con una amplia variedad de funcionalidades en línea, desde autenticación de usuarios, gestión de mascotas, contenido accesible con foros y artículos, gestión de anuncios, chats y funcionalidades de administración para gestión de usuarios, foros, artículos y reportes.",
-    "stack": ["JavaScript", "HTML5", "CSS3", "Express.js", "JQuery", "MySQL", "WebSockets", "Jest"],
-    "links": { "repo": "https://github.com/TFG-2025-26/PetCARE" },
-    "images": [
-      { "src": "/projects/petcare-phone.webp", "alt": "PetCare - vista móvil" },
-      { "src": "/projects/petcare-chat.webp", "alt": "PetCare - chat entre usuarios" },
-      { "src": "/projects/petcare-articulos.webp", "alt": "PetCare - sección de artículos" },
-      { "src": "/projects/petcare-userpage.webp", "alt": "PetCare - página de usuario" }
-    ]
+    "challenges": [
+      {
+        "problem": "Mantener foros y artículos vivos sin recargar la página.",
+        "solution": "Carga periódica del contenido nuevo con AJAX."
+      },
+      {
+        "problem": "Asegurar la fiabilidad de una aplicación tan amplia.",
+        "solution": "Pruebas unitarias y de integración con Jest, pruebas manuales y pruebas con usuarios."
+      }
+    ],
+    "approach": "Proyecto académico en equipo con HTML, CSS y JavaScript vanilla sobre Node.js y MySQL, documentado en cerca de 400 páginas.",
+    "links": { "repo": "https://github.com/TFG-2025-26/PetCARE" }
   },
   {
-    "id": "reservas-nale",
-    "featured": false,
-    "title": "Gestor de Reservas para Automóviles",
-    "tagline": "Este proyecto nació como un ejercicio académico para desarrollar una solución Full-stack completa para la gestión de reservas de una empresa de automóviles. La plataforma combina una base de datos persistente con un sistema de roles que diferencia claramente las funcionalidades de administradores y clientes. Uno de los principales retos fue gestionar las reservas de forma dinámica mediante AJAX, implementando las comprobaciones necesarias para impedir que un mismo vehículo pueda reservarse para periodos de tiempo incompatibles o en caso de que las reservas se estuvieran haciendo a la vez. También desarrollé una feed interactiva y responsive orientada a ofrecer una experiencia de usuario fluida e integré la API de Maps para mostrar visualmente la ubicación de los concesionarios. Como parte de la arquitectura, la aplicación utiliza validación dual en Front y Back para controlar los datos recibidos y reforzar la seguridad frente a accesos o comportamientos no esperados.",
-    "stack": ["HTML/CSS", "JavaScript", "JSON", "Node", "MySQL", "AJAX"],
-    "links": { "repo": "https://github.com/NCS22/Reservas-NALE" },
-    "img": "gestor-reservas-nale.webp"
+    "id": "lorekeeper",
+    "title": "LoreKeeper",
+    "summary": "Plataforma para crear bases de conocimiento de universos de ficción (personajes, lugares, relaciones) sin spoilers de lo que todavía no has leído.",
+    "period": "Nov. 2026 – Presente",
+    "stack": ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Better Auth", "Tailwind CSS", "Playwright"],
+    "highlights": [
+      "Cada dato se guarda con su límite de spoiler (obra y capítulo): en modo lector solo ves lo revelado hasta tu punto de lectura.",
+      "Obras con sus capítulos, entidades y relaciones dirigidas y tipadas entre personajes, lugares u organizaciones."
+    ],
+    "challenges": [
+      {
+        "problem": "Ocultar un spoiler en la interfaz no basta: sigue en la respuesta del servidor.",
+        "solution": "El filtrado se hace en el backend, antes de que los datos lleguen al navegador o a un proveedor de IA."
+      },
+      {
+        "problem": "Que el proyecto crezca sin volverse inmanejable.",
+        "solution": "Monolito modular por capas (dominio, aplicación, infraestructura) con las dependencias vigiladas por reglas de ESLint."
+      }
+    ],
+    "approach": "Spec-Driven Development con agentes de IA: cada funcionalidad pasa por spec, plan, tareas y revisión, con TDD y una cobertura mínima según lo crítico que sea cada módulo.",
+    "links": { "repo": "https://github.com/NCS22/LoreKeeper" }
   },
   {
-    "id": "que-pokemon-eres",
-    "featured": false,
-    "title": "¿Qué Pokémon Eres?",
-    "tagline": "Pokémon Quiz nació como un proyecto personal para aprender React y Tailwind mientras experimentaba con IA. El principal reto no fue únicamente desarrollar el quiz, sino determinar qué preguntas y características podían establecer una relación coherente entre el carácter de una persona y un Pokémon. Junto con la IA, diseñé y refiné 12 preguntas basadas en cinco criterios: asertividad, curiosidad, sociabilidad, resiliencia y energía, que se apoyan en una base de datos interna con los rasgos, tipos y estadísticas de cada Pokémon. Sobre esa base, un LLM integrado a través de la API de Anthropic compara las respuestas del usuario con los Pokémon candidatos e infiere cuál encaja mejor, afinando el resultado mucho más que una clasificación fija. Para que la experiencia nunca se rompa, el sistema cuenta con una puerta de seguridad: si la conexión con la API falla, el quiz resuelve el resultado con su base de datos interna y el usuario recibe igualmente su Pokémon.",
-    "stack": ["React", "JSON", "JavaScript", "Python", "Tailwind CSS", "LLM", "API de Anthropic"],
-    "links": { "repo": "https://github.com/NCS22/Pokemon-Quiz", "web": "https://pokemon-quiz-opal-xi.vercel.app/" },
-    "img": "pokemon-image.webp"
+    "id": "pokemon-quiz",
+    "title": "Pokémon Quiz",
+    "summary": "Quiz de 12 preguntas que relaciona tu personalidad con un Pokémon mediante un LLM, con un algoritmo local de respaldo.",
+    "period": "Ago. 2026",
+    "stack": ["React", "JavaScript", "Tailwind CSS", "API de Anthropic", "Python", "Vercel"],
+    "highlights": [
+      "Las preguntas miden cinco rasgos (asertividad, curiosidad, sociabilidad, resiliencia y energía) y se cruzan con una base de datos de rasgos, tipos y estadísticas.",
+      "Claude compara las respuestas con los candidatos y elige el que mejor encaja, más fino que una clasificación fija."
+    ],
+    "challenges": [
+      {
+        "problem": "Que el quiz no se rompa si falla la IA.",
+        "solution": "Si la API no responde, el resultado sale del algoritmo local y el usuario recibe igualmente su Pokémon."
+      },
+      {
+        "problem": "No exponer la clave de API en el navegador.",
+        "solution": "La llamada al modelo pasa por una función serverless en Vercel."
+      }
+    ],
+    "approach": "Proyecto personal para aprender React y Tailwind experimentando con IA, con scripts propios para medir la variedad de las respuestas del modelo.",
+    "links": { "repo": "https://github.com/NCS22/Pokemon-Quiz", "web": "https://pokemon-quiz-opal-xi.vercel.app/" }
+  },
+  {
+    "id": "schedule-app",
+    "title": "Schedule App",
+    "summary": "Agenda viva para eventos que sustituye los PDF y Excel: el organizador crea días, zonas y sesiones; los asistentes se registran con un QR, fichan y valoran.",
+    "period": "Dic. 2026 – Presente",
+    "status": "Demo en desarrollo",
+    "stack": ["React", "TypeScript", "Vite", "Tailwind CSS", "Zod", "Vitest", "Playwright"],
+    "highlights": [
+      "Registro sin cuentas: el asistente escanea el QR, escribe su nombre y ve qué pasa ahora y qué viene después.",
+      "Panel del organizador con asistentes, fichajes por sesión y reseñas, actualizado cada pocos segundos."
+    ],
+    "challenges": [
+      {
+        "problem": "Un evento de tres días no cabía en un QR legible.",
+        "solution": "Una API JSON mínima dentro del propio servidor de Vite: los QR solo llevan identificadores."
+      },
+      {
+        "problem": "Navegador y servidor podían aplicar reglas distintas.",
+        "solution": "Todo cambio pasa por una única función compartida por ambos, con actualizaciones optimistas que se deshacen si el servidor falla."
+      }
+    ],
+    "approach": "SDD y TDD estricto (rojo, verde, refactor), arquitectura por funcionalidades verificada con tests y pruebas E2E con Playwright.",
+    "note": "Demo todavía en desarrollo: enlace próximamente.",
+    "links": {}
   }
 ]

@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 
 // Qué elementos reciben cada efecto (por selector, sin tocar el JSX de cada sección)
-const SPOTLIGHT = ".featured, .project-card, .contact-item, .experience-card-content, .featured-panel";
-const MAGNETIC = ".btn, .nav-brand, .featured-nav-btn, .footer-links a, .project-web-redirect";
-const SCRAMBLE = ".nav-links a, .featured-tab, .project-tag";
-const TILT = ".featured-slider-container, .project-card-img, .hero-overlay-image";
+const SPOTLIGHT = ".project-row, .contact-item, .experience-card-content";
+const MAGNETIC = ".btn, .nav-brand, .footer-links a, .project-link";
+const SCRAMBLE = ".nav-links a";
+const TILT = ".hero-overlay-image";
 
 const GLYPHS = "!<>-_\\/[]{}=+*^?#01";
 const MAGNET_STRENGTH = 0.3;
